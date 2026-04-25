@@ -1,0 +1,119 @@
+import java.util.*;
+
+class Complaint {
+    int complaintId;
+    String userName;
+    String description;
+    String status;
+
+    Complaint(int id, String user, String desc) {
+        this.complaintId = id;
+        this.userName = user;
+        this.description = desc;
+        this.status = "Pending";
+    }
+}
+
+public class ComplaintManagementSystem {
+
+    static Scanner sc = new Scanner(System.in);
+    static ArrayList<Complaint> complaintList = new ArrayList<>();
+    static int idCounter = 1;
+
+    public static void main(String[] args) {
+        while (true) {
+            System.out.println("\n===== Complaint Management Resolution Tracking System =====");
+            System.out.println("1. User Panel");
+            System.out.println("2. Admin Panel");
+            System.out.println("3. Exit");
+            System.out.print("Enter your choice: ");
+            int choice = sc.nextInt();
+
+            switch (choice) {
+                case 1:
+                    userPanel();
+                    break;
+                case 2:
+                    adminPanel();
+                    break;
+                case 3:
+                    System.out.println("Exiting system...");
+                    return;
+                default:
+                    System.out.println("Invalid choice!");
+            }
+        }
+    }
+
+    static void userPanel() {
+        System.out.println("\n--- User Panel ---");
+        System.out.print("Enter your name: ");
+        sc.nextLine(); // consume newline
+        String name = sc.nextLine();
+
+        System.out.print("Enter complaint: ");
+        String desc = sc.nextLine();
+
+        Complaint c = new Complaint(idCounter++, name, desc);
+        complaintList.add(c);
+
+        System.out.println("Complaint Registered Successfully!");
+        System.out.println("Your Complaint ID: " + c.complaintId);
+    }
+
+    static void adminPanel() {
+        while (true) {
+            System.out.println("\n--- Admin Panel ---");
+            System.out.println("1. View Complaints");
+            System.out.println("2. Update Complaint Status");
+            System.out.println("3. Back");
+            System.out.print("Enter choice: ");
+
+            int ch = sc.nextInt();
+            switch (ch) {
+                case 1:
+                    viewComplaints();
+                    break;
+                case 2:
+                    updateStatus();
+                    break;
+                case 3:
+                    return;
+                default:
+                    System.out.println("Invalid choice!");
+            }
+        }
+    }
+
+    static void viewComplaints() {
+        if (complaintList.isEmpty()) {
+            System.out.println("No complaints available.");
+            return;
+        }
+
+        System.out.println("\n--- Complaint List ---");
+        for (Complaint c : complaintList) {
+            System.out.println("ID: " + c.complaintId +
+                               " | User: " + c.userName +
+                               " | Complaint: " + c.description +
+                               " | Status: " + c.status);
+        }
+    }
+
+    static void updateStatus() {
+        System.out.print("Enter Complaint ID: ");
+        int id = sc.nextInt();
+        sc.nextLine(); // consume newline
+
+        for (Complaint c : complaintList) {
+            if (c.complaintId == id) {
+                System.out.print("Enter new status (Pending/In Progress/Resolved): ");
+                c.status = sc.nextLine();
+                System.out.println("Status Updated Successfully!");
+                return;
+            }
+        }
+
+        System.out.println("Complaint not found!");
+    }
+}
